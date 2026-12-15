@@ -1,0 +1,2 @@
+{ "functions": { "api/media.js": { "includeFiles": "media/**" } },
+  "headers": [{ "source": "/api/(.*)", "headers": [{ "key": "Cache-Control", "value": "private, no-store" }] }] }
