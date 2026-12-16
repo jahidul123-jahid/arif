@@ -60,8 +60,8 @@ export async function POST(request) {
     if (!canRegister(b, s)) return json({ error: 'auth' }, 401);
     if (s.keys.length >= MAX_KEYS) return json({ error: 'full' }, 409);
     const opts = await generateRegistrationOptions({
-      rpName: 'রাতজাগা টিভি অ্যাডমিন', rpID,
-      userName: 'admin', userDisplayName: 'অ্যাডমিন',
+      rpName: 'Night Owl TV Admin', rpID,
+      userName: 'admin', userDisplayName: 'Admin',
       userID: new TextEncoder().encode('admin'),
       attestationType: 'none',
       excludeCredentials: s.keys.map((k) => ({ id: k.id, transports: k.transports })),
@@ -85,7 +85,7 @@ export async function POST(request) {
     s.keys.push({
       id: c.id, pk: Buffer.from(c.publicKey).toString('base64url'), counter: c.counter || 0,
       transports: c.transports || b.response?.response?.transports || [],
-      name: String(b.name || 'ডিভাইস').slice(0, 40), created: Date.now(),
+      name: String(b.name || 'Device').slice(0, 40), created: Date.now(),
     });
     if (how === 'enroll') s.enroll = null; // one-time code is used up
     await writeState(s);

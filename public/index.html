@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>রাতজাগা টিভি</title>
-<meta name="claude:search" content="A joke news-channel style fan page in Bangla that presents late-night voice notes and chat screenshots as breaking news bulletins. Visitors enter a press-pass code to unlock clips and screenshots; the owner manages codes from a passkey-protected admin panel. Looks like a red and yellow TV news broadcast with a scrolling ticker.">
+<title>Night Owl TV</title>
+<meta name="claude:search" content="A joke news-channel style fan page that presents late-night voice notes and chat screenshots as breaking news bulletins. Visitors enter a press-pass code to unlock clips and screenshots; the owner manages codes from a passkey-protected admin panel. Looks like a red and yellow TV news broadcast with a scrolling ticker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;800&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -36,9 +36,9 @@ button{cursor:pointer}
 .top nav a:hover{opacity:1;text-decoration:underline}
 </style>
 <header class="top"><div class="wrap">
-  <div class="logo"><b>রাতজাগা</b>টিভি</div>
-  <span class="live"><i></i>লাইভ</span>
-  <nav><a href="#voices">ভয়েস</a><a href="#shots">স্ক্রিনশট</a></nav>
+  <div class="logo"><b>NIGHT OWL</b>TV</div>
+  <span class="live"><i></i>LIVE</span>
+  <nav><a href="#voices">Voices</a><a href="#shots">Screenshots</a></nav>
   <span class="pass" id="passInfo"></span>
 </div></header>
 
@@ -67,20 +67,20 @@ button{cursor:pointer}
 </style>
 <section class="hero"><div class="wrap">
   <div>
-    <span class="brk">ব্রেকিং নিউজ</span>
-    <h1>রাত ২টায় ঘুম বাদ দিয়ে চলল ভয়েস মেসেজের বিশ্বকাপ, খেলা এখনো ড্র 😴</h1>
+    <span class="brk">BREAKING NEWS</span>
+    <h1>2 AM: Sleep cancelled as the Voice Message World Cup kicks off. Score is still a draw 😴</h1>
   </div>
   <div class="tv">
-    <h2>প্রেস পাস দিন</h2>
-    <p>অ্যাডমিনের দেওয়া কোড বসান। কোডের মেয়াদ শেষ হলে সব আবার তালাবন্ধ।</p>
+    <h2>Show your press pass</h2>
+    <p>Enter the code the admin gave you. When it expires, everything locks again.</p>
     <form class="codeRow" id="codeForm">
-      <input id="codeIn" autocomplete="off" placeholder="কোড লিখুন" aria-label="প্রেস পাস কোড">
-      <button class="btn y" id="codeBtn">খুলুন</button>
+      <input id="codeIn" autocomplete="off" placeholder="Enter code" aria-label="Press pass code">
+      <button class="btn y" id="codeBtn">Unlock</button>
     </form>
     <div class="msg" id="codeMsg"></div>
   </div>
 </div>
-<div class="ticker" aria-hidden="true"><b>সর্বশেষ</b><div>"আমরা নরমালি কথা বলি" — বিশেষজ্ঞরা একমত নন ★ রাত ১২:৫৩-তে ২০ সেকেন্ডের ঐতিহাসিক ভাষণ ★ মিয়াও কাণ্ডে নতুন মোড় ★ ঘুম মন্ত্রণালয়ের জরুরি সতর্কবার্তা জারি ★ আবহাওয়া: আজ রাতে প্রেমের হালকা থেকে মাঝারি বৃষ্টি</div></div>
+<div class="ticker" aria-hidden="true"><b>LATEST</b><div>"We just talk normally": experts disagree ★ A historic 20-second speech at 12:53 AM ★ New twist in the meow case ★ Ministry of Sleep issues urgent warning ★ Weather: light to moderate showers of love tonight</div></div>
 </section>
 
 <style>
@@ -112,7 +112,7 @@ button{cursor:pointer}
 .ed{border:0;background:none;color:var(--mut);font-size:13px;padding:0 4px;text-decoration:underline;min-height:24px}
 </style>
 <section class="sec" id="voices"><div class="wrap">
-  <h2>ভয়েস বুলেটিন</h2>
+  <h2>Voice Bulletin</h2>
   <div id="voiceList"></div>
 </div></section>
 
@@ -125,8 +125,8 @@ button{cursor:pointer}
 .shot h3{font:700 15px/1.35 "Hind Siliguri"}
 </style>
 <section class="sec" id="shots"><div class="wrap">
-  <h2>এক্সক্লুসিভ স্ক্রিনশট</h2>
-  <p class="sub">চ্যাটের ছবি। ফোন নম্বর ঝাপসা করা আছে, প্রতিবেদকের নৈতিকতা বলে কথা।</p>
+  <h2>Exclusive Screenshots</h2>
+  <p class="sub">Chat screenshots. Phone numbers are blurred. Reporter ethics, after all.</p>
   <div class="shots" id="shotList"></div>
 </div></section>
 
@@ -139,9 +139,9 @@ button{cursor:pointer}
 .adminBtn{position:fixed;right:16px;bottom:16px;z-index:40;display:none;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 </style>
 <div style="height:56px"></div>
-<div class="box" id="lb"><button class="x" id="lbX" aria-label="বন্ধ">×</button><img id="lbImg" alt=""></div>
+<div class="box" id="lb"><button class="x" id="lbX" aria-label="Close">×</button><img id="lbImg" alt=""></div>
 <div class="toast" id="toast"></div>
-<button class="btn y adminBtn" id="adminBtn">অ্যাডমিন প্যানেল</button>
+<button class="btn y adminBtn" id="adminBtn">Admin Panel</button>
 
 <style>
 .adm{background:var(--card);color:var(--ink);max-width:880px;margin:20px auto;border-radius:18px;padding:22px}
@@ -164,54 +164,54 @@ button{cursor:pointer}
 .ci button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;min-height:40px}
 </style>
 <div class="box" id="admBox"><div class="adm">
-  <button class="x" id="admX" aria-label="বন্ধ">×</button>
-  <h2>অ্যাডমিন প্যানেল</h2>
+  <button class="x" id="admX" aria-label="Close">×</button>
+  <h2>Admin Panel</h2>
   <div class="f" id="login" style="display:none;margin-top:14px">
     <div id="lgKey">
-      <p style="color:var(--mut);margin:0 0 10px">শুধু রেজিস্টার করা ডিভাইস দিয়ে ঢোকা যায়। iPhone-এ Face ID, কম্পিউটারে Windows Hello / ফিঙ্গারপ্রিন্ট / PIN।</p>
-      <button class="btn r" id="pkLogin" type="button" style="width:100%">🔐 Face ID দিয়ে ঢুকুন</button>
-      <details style="margin-top:16px"><summary style="cursor:pointer;color:var(--mut)">নতুন ডিভাইস যোগ করবেন?</summary>
-        <p style="color:var(--mut);font-size:14px">আগে থেকে রেজিস্টার করা ডিভাইসে অ্যাডমিন প্যানেল খুলে "নতুন ডিভাইসের কোড" বানান, তারপর এখানে বসান।</p>
-        <div class="row"><label>ডিভাইস কোড<input id="enIn" autocomplete="off" autocapitalize="characters"></label><button class="btn g" id="enBtn" type="button" style="flex:0 0 auto">এই ডিভাইস রেজিস্টার করুন</button></div>
+      <p style="color:var(--mut);margin:0 0 10px">Only registered devices can get in. Face ID on iPhone, Windows Hello / fingerprint / PIN on the computer.</p>
+      <button class="btn r" id="pkLogin" type="button" style="width:100%">🔐 Sign in with Face ID</button>
+      <details style="margin-top:16px"><summary style="cursor:pointer;color:var(--mut)">Adding a new device?</summary>
+        <p style="color:var(--mut);font-size:14px">On a device that is already registered, open the admin panel, tap "Make a code for a new device", then enter it here.</p>
+        <div class="row"><label>Device code<input id="enIn" autocomplete="off" autocapitalize="characters"></label><button class="btn g" id="enBtn" type="button" style="flex:0 0 auto">Register this device</button></div>
       </details>
     </div>
     <form id="lgSetup" style="display:none" class="f">
-      <p style="color:var(--mut);margin:0">প্রথমবার: পাসওয়ার্ড দিয়ে এই ডিভাইসটা রেজিস্টার করুন। এরপর পাসওয়ার্ড আর কাজ করবে না, শুধু রেজিস্টার করা ডিভাইস।</p>
-      <label>অ্যাডমিন পাসওয়ার্ড<input id="pwIn" type="password" autocomplete="current-password"></label>
-      <button class="btn r">এই ডিভাইস রেজিস্টার করুন</button>
+      <p style="color:var(--mut);margin:0">First time: register this device with the password. After that the password stops working; only registered devices can sign in.</p>
+      <label>Admin password<input id="pwIn" type="password" autocomplete="current-password"></label>
+      <button class="btn r">Register this device</button>
     </form>
     <div class="msg" id="pwMsg" style="color:var(--red)"></div>
   </div>
   <div id="admMain" style="display:none">
-  <p style="color:var(--mut)">এটা শুধু আপনি দেখছেন। কোড বানান, বদলান, মেয়াদ দিন, কোন কোডে কী খুলবে ঠিক করুন।</p>
-  <h3 id="fTitle">নতুন কোড</h3>
+  <p style="color:var(--mut)">Only you can see this. Create and edit codes, set how long they last, and choose what each code unlocks.</p>
+  <h3 id="fTitle">New code</h3>
   <form class="f" id="cForm">
     <div class="row">
-      <label>কোড<input id="cCode" required autocomplete="off"></label>
-      <button type="button" class="btn g" id="cRand" style="flex:0 0 auto">র‍্যান্ডম</button>
-      <label>কার জন্য (নোট)<input id="cLabel" placeholder="যেমন: হামজা"></label>
+      <label>Code<input id="cCode" required autocomplete="off"></label>
+      <button type="button" class="btn g" id="cRand" style="flex:0 0 auto">Random</button>
+      <label>Who is it for (note)<input id="cLabel" placeholder="e.g. best friend"></label>
     </div>
     <div class="row">
-      <label>মেয়াদ<input id="cAmt" type="number" min="1" value="1"></label>
-      <label>একক<select id="cUnit"><option value="1">সেকেন্ড</option><option value="60">মিনিট</option><option value="3600" selected>ঘণ্টা</option><option value="86400">দিন</option><option value="0">চিরকাল</option></select></label>
+      <label>Lasts for<input id="cAmt" type="number" min="1" value="1"></label>
+      <label>Unit<select id="cUnit"><option value="1">seconds</option><option value="60">minutes</option><option value="3600" selected>hours</option><option value="86400">days</option><option value="0">forever</option></select></label>
     </div>
     <div>
       <div class="chips" style="margin-bottom:8px">
-        <button type="button" data-s="all">সব</button><button type="button" data-s="v">শুধু ভয়েস</button><button type="button" data-s="i">শুধু স্ক্রিনশট</button><button type="button" data-s="meow">মিয়াও</button><button type="button" data-s="none">কিছুই না</button>
+        <button type="button" data-s="all">All</button><button type="button" data-s="v">Voices only</button><button type="button" data-s="i">Screenshots only</button><button type="button" data-s="meow">Meows</button><button type="button" data-s="none">None</button>
       </div>
       <div class="pick" id="pick"></div>
     </div>
-    <div class="row"><button class="btn r" id="cSave">কোড সেভ করুন</button><button type="button" class="btn g" id="cNew" style="flex:0 0 auto">নতুন করে শুরু</button></div>
+    <div class="row"><button class="btn r" id="cSave">Save code</button><button type="button" class="btn g" id="cNew" style="flex:0 0 auto">Start over</button></div>
     <div class="msg" id="cMsg" style="color:var(--red)"></div>
   </form>
-  <h3>সব কোড</h3>
+  <h3>All codes</h3>
   <div class="codes" id="codeList"></div>
-  <h3>যেসব ডিভাইস অ্যাডমিন প্যানেলে ঢুকতে পারে</h3>
+  <h3>Devices that can open the admin panel</h3>
   <div class="codes" id="devList"></div>
-  <div class="row" style="margin-top:10px"><button class="btn g" id="enMake" type="button" style="flex:0 0 auto">নতুন ডিভাইসের কোড বানান</button></div>
-  <div class="ci" id="enShow" style="display:none;margin-top:10px"><b id="enCode"></b><span class="s">নতুন ডিভাইসে সাইটের ঠিকানার শেষে #admin লিখে খুলুন, "নতুন ডিভাইস যোগ করবেন?" চেপে এই কোড বসান। বাকি <span id="enLeft"></span>, একবারই কাজ করবে।</span><button type="button" id="enCancel">বাতিল</button></div>
-  <p style="color:var(--mut);font-size:14px;margin-top:18px">টাইটেল বদলাতে: প্যানেল বন্ধ করে যেকোনো ক্লিপ বা ছবির নিচে "নাম বদলান" চাপুন।</p>
-  <button class="btn g" id="logout" type="button">লগআউট</button>
+  <div class="row" style="margin-top:10px"><button class="btn g" id="enMake" type="button" style="flex:0 0 auto">Make a code for a new device</button></div>
+  <div class="ci" id="enShow" style="display:none;margin-top:10px"><b id="enCode"></b><span class="s">On the new device, open the site with #admin at the end of the address, tap "Adding a new device?" and enter this code. <span id="enLeft"></span> left; works only once.</span><button type="button" id="enCancel">Cancel</button></div>
+  <p style="color:var(--mut);font-size:14px;margin-top:18px">To rename a title: close the panel and tap "Rename" under any clip or picture.</p>
+  <button class="btn g" id="logout" type="button">Log out</button>
   </div>
 </div></div>
 
@@ -219,15 +219,15 @@ button{cursor:pointer}
 {
 const ITEMS=[["0918_234138",4.3],["0918_235650",3.3],["0918_235939",2.6],["0919_000220",10.6],["0919_000540",18.3],["0919_000742",2.8],["0919_000755",2.9],["0919_000802",8.8],["0919_000834",3.9],["0919_000840",2.9],["0919_001736",3.5],["0919_001759",8.0],["0919_003539",6.7],["0919_003938",3.5],["0919_004202",11.3],["0919_004423",9.1],["0919_004510",6.0],["0919_004704",8.8],["0919_004712",1.6],["0919_004936",15.3],["0919_005021",2.5],["0919_005039",11.4],["0919_005111",2.6],["0919_005131",9.4],["0919_005211",6.7],["0919_005302",20.5],["0919_005419",4.5],["0919_005514",19.9],["0919_005718",13.2],["0919_005958",6.8],["0919_010015",5.1],["0919_010517",9.5],["0919_010630",8.2],["0919_010715",11.8],["0919_010824",5.4],["0919_010847",7.9],["0919_011106",2.3],["0919_011111",3.2],["0919_011139",12.3],["0919_011327",3.3],["0919_011414",6.2],["0919_011502",4.5],["0919_011548",2.5],["0919_012847",8.9],["0920_125558",2.4],["0920_125605",4.0],["0920_125622",11.4],["0921_022035",11.7],["0921_022044",5.8],["0921_022057",5.1],["meow1",2.7],["meow2",6.0],["meow3",4.9]];
 const SHOTS=["ss0","ss1","ss2","p1-000","p1-001","p1-002","p2-000","p2-001","p2-002","p3-000","p3-001","p3-002"];
-const SHORT=["এক লাইনের বোমা","ঝটপট ঘোষণা","হুম-হাম বিশেষজ্ঞ মতামত","টুক করে একটা কথা","২ সেকেন্ডে হৃদয় চুরি","সংক্ষিপ্ত সংবাদ","মুখ ফসকে বেরিয়ে গেল","হঠাৎ আবেগ","ছোট্ট কিন্তু ভয়ংকর","শুধু একটা 'হ্যালো'"];
-const MID=["গলা ঝেড়ে প্রেমের ব্যাখ্যা","রাতের সংবাদ সম্মেলন","অভিমানী আপডেট","'আমরা নরমালি কথা বলি' পর্ব","মাঝরাতের ক্লারিফিকেশন","গোপন সূত্রের বিবৃতি","একটু রাগ, একটু ভালোবাসা","বুঝাতে চেয়ে আরো গুলিয়ে ফেলা","কণ্ঠে জাতীয় আবেগ","ঘুম ঘুম চোখে সিরিয়াস কথা","নিজেই নিজের সাফাই","প্রেমের আবহাওয়া বার্তা"];
-const LONG=["ঐতিহাসিক লম্বা ভাষণ","২০ সেকেন্ডের সংসদ অধিবেশন","দম না ফেলে মনের কথা","রাত জাগা দার্শনিক বাণী","পুরো উপন্যাস এক ভয়েসে","লাইভ পডকাস্ট (অনুমতি ছাড়া)"];
-const MEOW={meow1:"মিয়াও ১: রহস্যের শুরু",meow2:"মিয়াও ২: বিড়াল নাকি মানুষ?",meow3:"মিয়াও ৩: তদন্ত চলছে"};
-const SHOTT={ss0:"শুরুর আগের নীরবতা","ss1":"\"আমি কিছু বুঝতে চাইও না\" কাণ্ড","ss2":"থাকলেই বা কি","p1-000":"লম্বা চ্যাট, পর্ব ১ (ক)","p1-001":"লম্বা চ্যাট, পর্ব ১ (খ)","p1-002":"লম্বা চ্যাট, পর্ব ১ (শেষ)","p2-000":"লম্বা চ্যাট, পর্ব ২ (ক)","p2-001":"I love you Jan পর্ব","p2-002":"লম্বা চ্যাট, পর্ব ২ (শেষ)","p3-000":"লম্বা চ্যাট, পর্ব ৩ (ক)","p3-001":"লম্বা চ্যাট, পর্ব ৩ (খ)","p3-002":"লম্বা চ্যাট, পর্ব ৩ (শেষ)"};
-const bn=s=>String(s).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+const SHORT=["One-line bombshell","Quick announcement","Hmm-hmm expert opinion","Just one tiny thing","Heart stolen in 2 seconds","News in brief","Slipped out by accident","Sudden feelings","Small but dangerous","Just a 'hello'"];
+const MID=["Clearing the throat to explain love","Late-night press conference","Sulky update","The 'we just talk normally' episode","Midnight clarification","Statement from a secret source","A little anger, a little love","Explaining it and making it worse","National emotions in one voice","Serious talk with sleepy eyes","Defending myself, by myself","Love weather report"];
+const LONG=["Historic long speech","20-second parliament session","Heart talk without a breath","Night-owl philosophy","A whole novel in one voice note","Live podcast (unauthorized)"];
+const MEOW={meow1:"Meow 1: The mystery begins",meow2:"Meow 2: Cat or human?",meow3:"Meow 3: Investigation ongoing"};
+const SHOTT={ss0:"The silence before it began","ss1":"The \"I don't even want to understand\" affair","ss2":"So what if they are","p1-000":"Long chat, part 1 (a)","p1-001":"Long chat, part 1 (b)","p1-002":"Long chat, part 1 (end)","p2-000":"Long chat, part 2 (a)","p2-001":"The I love you Jan episode","p2-002":"Long chat, part 2 (end)","p3-000":"Long chat, part 3 (a)","p3-001":"Long chat, part 3 (b)","p3-002":"Long chat, part 3 (end)"};
+const bn=s=>String(s);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function timeOf(id){if(/^meow/.test(id))return clock(id);if(!/^\d{4}_/.test(id))return"";const H=+id.slice(5,7),m=id.slice(7,9);const part=H<5?"রাত":H<12?"সকাল":H<16?"দুপুর":H<19?"বিকাল":"রাত";return bn(`${part} ${H%12||12}:${m}`)}
+function timeOf(id){if(/^meow/.test(id))return clock(id);if(!/^\d{4}_/.test(id))return"";const H=+id.slice(5,7),m=id.slice(7,9);return `${H%12||12}:${m} ${H<12?"AM":"PM"}`}
 let si=0,mi=0,li=0;
 const DEF={};
 for(const [id,d] of ITEMS){DEF[id]=MEOW[id]||(d<4?SHORT[si++%SHORT.length]:d<12?MID[mi++%MID.length]:LONG[li++%LONG.length])}
@@ -242,24 +242,24 @@ const MEOWT={meow1:"0919_000152",meow2:"0919_000327",meow3:"0919_000444"};
 const key=id=>MEOWT[id]||id;
 const secs=id=>{const k=key(id);return (+k.slice(2,4))*86400+(+k.slice(5,7))*3600+(+k.slice(7,9))*60+(+k.slice(9,11))};
 const SEQ=ITEMS.slice().sort((x,y)=>secs(x[0])-secs(y[0]));
-const DAYS={"18":"শুক্রবার","19":"শনিবার","20":"রবিবার","21":"সোমবার"};
-const clock=id=>{const k=key(id),H=+k.slice(5,7),m=k.slice(7,9);const part=H<5?"রাত":H<12?"সকাল":H<16?"দুপুর":H<19?"বিকাল":"রাত";return bn(`${part} ${H%12||12}:${m}`)};
-function gapTxt(g){if(g<60)return["সাথে সাথে",0];if(g<3600){const m=Math.round(g/60);return[bn(m)+" মিনিট পর",0]}const h=Math.floor(g/3600),m=Math.round(g%3600/60);return[bn(h)+" ঘণ্টা"+(m?" "+bn(m)+" মিনিট":"")+" পর",1]}
+const DAYS={"18":"Friday","19":"Saturday","20":"Sunday","21":"Monday"};
+const clock=id=>{const k=key(id),H=+k.slice(5,7),m=k.slice(7,9);return `${H%12||12}:${m} ${H<12?"AM":"PM"}`};
+function gapTxt(g){if(g<60)return["right after",0];if(g<3600){const m=Math.round(g/60);return[m+" min later",0]}const h=Math.floor(g/3600),m=Math.round(g%3600/60);return[h+" hr"+(m?" "+m+" min":"")+" later",1]}
 let who={};
 function renderVoices(){
   let html="",day="",prev=null;
   SEQ.forEach(([id,d],n)=>{
     const dd=key(id).slice(2,4);
-    if(dd!==day){if(day)html+="</div>";day=dd;const cnt=SEQ.filter(x=>key(x[0]).slice(2,4)===dd).length;html+=`<div class="night">${DAYS[dd]}, ${bn(+dd)} সেপ্টেম্বর ২০২৬<small>${bn(cnt)}টা ভয়েস</small></div><div class="tl">`;prev=prev}
+    if(dd!==day){if(day)html+="</div>";day=dd;const cnt=SEQ.filter(x=>key(x[0]).slice(2,4)===dd).length;html+=`<div class="night">${DAYS[dd]}, September ${+dd}, 2026<small>${cnt} voice notes</small></div><div class="tl">`;prev=prev}
     if(prev){const [t,big]=gapTxt(secs(id)-secs(prev));html+=`<div class="gap${big?" big":""}">${t}</div>`}
     prev=id;
     const L=!unlocked[id],w=who[id];
-    html+=`<div class="clip${L?" lock":""}${w==="a"?" me":w==="o"?" her":""}" data-id="${id}"><button class="play" data-play="${id}" aria-label="${L?"তালাবন্ধ":"চালান"}">${L?"🔒":"▶"}</button><div><div class="meta" style="margin:0 0 2px"><span class="no">#${bn(n+1)}</span>${w?`<span class="who">${w==="a"?"এপাশ":"ওপাশ"}</span>`:""}<span>${clock(id)}</span><span>${bn(d.toFixed(0))} সেকেন্ড</span></div><h3>${esc(T(id))}</h3>${isAdmin?`<div class="meta"><button class="wb${w==="a"?" on":""}" data-who="${id}|a">এপাশ</button><button class="wb${w==="o"?" on":""}" data-who="${id}|o">ওপাশ</button><button class="ed" data-ed="${id}">নাম বদলান</button></div>`:""}<div class="bar"><i id="b-${id}"></i></div></div></div>`;
+    html+=`<div class="clip${L?" lock":""}${w==="a"?" me":w==="o"?" her":""}" data-id="${id}"><button class="play" data-play="${id}" aria-label="${L?"Locked":"Play"}">${L?"🔒":"▶"}</button><div><div class="meta" style="margin:0 0 2px"><span class="no">#${bn(n+1)}</span>${w?`<span class="who">${w==="a"?"This side":"Other side"}</span>`:""}<span>${clock(id)}</span><span>${d.toFixed(0)} sec</span></div><h3>${esc(T(id))}</h3>${isAdmin?`<div class="meta"><button class="wb${w==="a"?" on":""}" data-who="${id}|a">This side</button><button class="wb${w==="o"?" on":""}" data-who="${id}|o">Other side</button><button class="ed" data-ed="${id}">Rename</button></div>`:""}<div class="bar"><i id="b-${id}"></i></div></div></div>`;
   });
   $("voiceList").innerHTML=html+"</div>";
 }
 function renderShots(){
-  $("shotList").innerHTML=SHOTS.map(id=>{const u=unlocked[id];return `<div class="shot"><button class="pic" data-shot="${id}" aria-label="${u?"বড় করে দেখুন":"তালাবন্ধ"}">${u?`<img src="${esc(u)}" alt="${esc(T(id))}" loading="lazy">`:"🔒 গোপন"}</button><div><h3>${esc(T(id))}</h3>${isAdmin?`<button class="ed" data-ed="${id}">নাম বদলান</button>`:""}</div></div>`}).join("");
+  $("shotList").innerHTML=SHOTS.map(id=>{const u=unlocked[id];return `<div class="shot"><button class="pic" data-shot="${id}" aria-label="${u?"View large":"Locked"}">${u?`<img src="${esc(u)}" alt="${esc(T(id))}" loading="lazy">`:"🔒 Secret"}</button><div><h3>${esc(T(id))}</h3>${isAdmin?`<button class="ed" data-ed="${id}">Rename</button>`:""}</div></div>`}).join("");
 }
 function render(){renderVoices();renderShots()}
 render();
@@ -271,16 +271,16 @@ audio.ontimeupdate=()=>{if(playing){const b=$("b-"+playing);if(b&&audio.duration
 audio.onended=()=>{const b=document.querySelector(`[data-play="${playing}"]`);if(b)b.textContent="▶";playing=null};
 document.addEventListener("click",async e=>{
   const p=e.target.closest("[data-play]");
-  if(p){const id=p.dataset.play;if(!unlocked[id]){toast("এটা দেখতে প্রেস পাস লাগবে 🎫");return}
+  if(p){const id=p.dataset.play;if(!unlocked[id]){toast("You need a press pass for this 🎫");return}
     if(playing===id){audio.pause();p.textContent="▶";playing=null;return}
     if(playing){const o=document.querySelector(`[data-play="${playing}"]`);if(o)o.textContent="▶"}
-    audio.src=unlocked[id];playing=id;p.textContent="❚❚";try{await audio.play()}catch{p.textContent="▶";playing=null;toast("চালানো গেল না, আবার চাপুন")}return}
+    audio.src=unlocked[id];playing=id;p.textContent="❚❚";try{await audio.play()}catch{p.textContent="▶";playing=null;toast("Couldn't play it, tap again")}return}
   const s=e.target.closest("[data-shot]");
-  if(s){const u=unlocked[s.dataset.shot];if(!u){toast("এটা দেখতে প্রেস পাস লাগবে 🎫");return}$("lbImg").src=u;$("lb").classList.add("on");return}
+  if(s){const u=unlocked[s.dataset.shot];if(!u){toast("You need a press pass for this 🎫");return}$("lbImg").src=u;$("lb").classList.add("on");return}
   const ed=e.target.closest("[data-ed]");
   if(ed&&isAdmin){editTitle(ed.dataset.ed,ed);return}
   const wb=e.target.closest("[data-who]");
-  if(wb&&isAdmin){const [id,v]=wb.dataset.who.split("|");const nv=who[id]===v?"":v;const r=await api("/api/admin",{tok,action:"who",id,who:nv});if(r.ok){who=r.d.who;renderVoices()}else toast("সেভ হয়নি");return}
+  if(wb&&isAdmin){const [id,v]=wb.dataset.who.split("|");const nv=who[id]===v?"":v;const r=await api("/api/admin",{tok,action:"who",id,who:nv});if(r.ok){who=r.d.who;renderVoices()}else toast("Not saved");return}
 });
 $("lbX").onclick=()=>$("lb").classList.remove("on");
 $("lb").onclick=e=>{if(e.target.id==="lb")$("lb").classList.remove("on")};
@@ -291,28 +291,28 @@ async function api(path,body){const r=await fetch(path,body?{method:"POST",heade
 
 function lockAll(why){unlocked={};exp=0;clearInterval(timer);audio.pause();playing=null;$("passInfo").textContent="";render();if(why){$("codeMsg").textContent=why;toast(why)}}
 function fmt(ms){const s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return bn((h?h+":":"")+String(m).padStart(2,"0")+":"+String(x).padStart(2,"0"))}
-function tick(){if(!exp){$("passInfo").textContent="প্রেস পাস চালু · মেয়াদ চিরকাল";return}const left=exp-Date.now();if(left<=0){lockAll("প্রেস পাসের মেয়াদ শেষ! আবার তালা পড়ে গেল 🔒");return}$("passInfo").textContent="প্রেস পাস চালু · বাকি "+fmt(left)}
+function tick(){if(!exp){$("passInfo").textContent="Press pass active · never expires";return}const left=exp-Date.now();if(left<=0){lockAll("Press pass expired! Everything is locked again 🔒");return}$("passInfo").textContent="Press pass active · "+fmt(left)+" left"}
 
 $("codeForm").onsubmit=async e=>{
   e.preventDefault();const code=$("codeIn").value.trim();if(!code)return;
-  $("codeMsg").textContent="কোড যাচাই হচ্ছে…";
+  $("codeMsg").textContent="Checking code…";
   try{
     const {ok,status,d}=await api("/api/unlock",{code});
-    if(!ok){$("codeMsg").textContent=status===404?"ভুল কোড। বিড়ালও এত ভুল করে না 😜":status===410?"এই কোডের মেয়াদ শেষ হয়ে গেছে ⌛":status===429?"অনেকবার ভুল হয়েছে, এক মিনিট পর চেষ্টা করুন।":"সার্ভারে সমস্যা, একটু পর চেষ্টা করুন।";return}
+    if(!ok){$("codeMsg").textContent=status===404?"Wrong code. Even a cat makes fewer mistakes 😜":status===410?"This code has expired ⌛":status===429?"Too many wrong tries. Try again in a minute.":"Server problem, try again shortly.";return}
     unlocked={};for(const id of d.items)unlocked[id]="/api/media?id="+encodeURIComponent(id)+"&t="+encodeURIComponent(d.token);
     exp=d.exp||0;clearInterval(timer);timer=setInterval(tick,1000);tick();
-    $("codeMsg").textContent=`খুলে গেছে! ${bn(d.items.length)}টা জিনিস দেখতে পাবেন।`;$("codeIn").value="";render();
+    $("codeMsg").textContent=`Unlocked! You can see ${d.items.length} items.`;$("codeIn").value="";render();
     document.getElementById(d.items.some(k=>kind(k)==="v")?"voices":"shots").scrollIntoView({behavior:"smooth"});
-  }catch{$("codeMsg").textContent="ইন্টারনেট সংযোগ দেখুন, আবার চেষ্টা করুন।"}
+  }catch{$("codeMsg").textContent="Check your internet connection and try again."}
 };
 
 /* titles */
 async function loadTitles(){try{const {ok,d}=await api("/api/titles");if(ok){titles=d.titles||{};who=d.who||{};render()}}catch{}}
 async function editTitle(id,btn){
   const box=btn.closest("div");const inp=document.createElement("input");inp.value=T(id);inp.style.cssText="width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);margin-top:6px;font-size:16px";
-  const ok=document.createElement("button");ok.className="btn y";ok.textContent="সেভ";ok.style.marginTop="6px";
+  const ok=document.createElement("button");ok.className="btn y";ok.textContent="Save";ok.style.marginTop="6px";
   box.append(inp,ok);inp.focus();btn.remove();
-  ok.onclick=async()=>{const v=inp.value.trim();const r=await api("/api/admin",{tok,action:"title",id,title:v&&v!==DEF[id]?v:""});if(r.ok){titles=r.d.titles;toast("নাম সেভ হয়েছে")}else toast("সেভ হয়নি");render()};
+  ok.onclick=async()=>{const v=inp.value.trim();const r=await api("/api/admin",{tok,action:"title",id,title:v&&v!==DEF[id]?v:""});if(r.ok){titles=r.d.titles;toast("Title saved")}else toast("Not saved");render()};
 }
 
 /* admin */
@@ -321,46 +321,46 @@ $("pick").innerHTML=ALL.map(id=>`<label><input type="checkbox" value="${id}" che
 document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{const s=b.dataset.s;document.querySelectorAll("#pick input").forEach(c=>c.checked=s==="all"||(s==="none"?false:s==="meow"?c.value.startsWith("meow"):kind(c.value)===s))});
 const randCode=()=>{const a="ABCDEFGHJKMNPQRSTUVWXYZ23456789";let s="";const r=crypto.getRandomValues(new Uint8Array(6));for(const x of r)s+=a[x%a.length];return s};
 $("cRand").onclick=()=>$("cCode").value=randCode();
-function resetForm(){editing=null;$("fTitle").textContent="নতুন কোড";$("cCode").value=randCode();$("cLabel").value="";$("cAmt").value=1;$("cUnit").value="3600";document.querySelectorAll("#pick input").forEach(c=>c.checked=true);$("cMsg").textContent=""}
+function resetForm(){editing=null;$("fTitle").textContent="New code";$("cCode").value=randCode();$("cLabel").value="";$("cAmt").value=1;$("cUnit").value="3600";document.querySelectorAll("#pick input").forEach(c=>c.checked=true);$("cMsg").textContent=""}
 $("cNew").onclick=resetForm;
 
 /* passkeys (Face ID / Windows Hello) */
 const u8=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");const b=atob(s+"===".slice((s.length+3)%4));return Uint8Array.from(b,c=>c.charCodeAt(0))};
 const b64=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-const devName=()=>{const ua=navigator.userAgent;return /iPhone/.test(ua)?"iPhone":/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?"iPad":/Android/.test(ua)?"Android":/Windows/.test(ua)?"Windows কম্পিউটার":/Macintosh/.test(ua)?"Mac":"ডিভাইস"};
+const devName=()=>{const ua=navigator.userAgent;return /iPhone/.test(ua)?"iPhone":/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?"iPad":/Android/.test(ua)?"Android":/Windows/.test(ua)?"Windows PC":/Macintosh/.test(ua)?"Mac":"Device"};
 const pkOK=()=>!!(window.PublicKeyCredential&&navigator.credentials);
-const pkErr=e=>e&&e.name==="NotAllowedError"?"বাতিল হয়েছে বা সময় শেষ। আবার চাপুন।":e&&e.name==="InvalidStateError"?"এই ডিভাইস আগেই রেজিস্টার করা আছে।":"ডিভাইস যাচাই করা গেল না।";
+const pkErr=e=>e&&e.name==="NotAllowedError"?"Cancelled or timed out. Tap again.":e&&e.name==="InvalidStateError"?"This device is already registered.":"Could not verify the device.";
 async function pkRegister(extra){
-  if(!pkOK())throw new Error("এই ব্রাউজারে Face ID / পাসকি চলে না।");
+  if(!pkOK())throw new Error("This browser does not support Face ID / passkeys.");
   const r=await api("/api/passkey",{action:"reg-options",...extra});
-  if(!r.ok)throw new Error(r.status===401?"পাসওয়ার্ড বা কোড ভুল, অথবা কোডের মেয়াদ শেষ।":r.status===409?"ডিভাইসের সংখ্যা পূর্ণ, আগে একটা মুছুন।":r.status===429?"অনেকবার চেষ্টা হয়েছে, এক মিনিট পর।":"সার্ভারে সমস্যা।");
+  if(!r.ok)throw new Error(r.status===401?"Wrong password or code, or the code has expired.":r.status===409?"Device limit reached. Remove one first.":r.status===429?"Too many tries. Wait a minute.":"Server problem.");
   const o=r.d.options;
   const pk={...o,challenge:u8(o.challenge),user:{...o.user,id:u8(o.user.id)},excludeCredentials:(o.excludeCredentials||[]).map(c=>({...c,id:u8(c.id)}))};
   let cred;try{cred=await navigator.credentials.create({publicKey:pk})}catch(e){throw new Error(pkErr(e))}
   const resp={id:cred.id,rawId:b64(cred.rawId),type:cred.type,authenticatorAttachment:cred.authenticatorAttachment,clientExtensionResults:cred.getClientExtensionResults(),
     response:{clientDataJSON:b64(cred.response.clientDataJSON),attestationObject:b64(cred.response.attestationObject),transports:cred.response.getTransports?cred.response.getTransports():[]}};
   const v=await api("/api/passkey",{action:"reg-verify",chal:r.d.chal,response:resp,name:devName(),...extra});
-  if(!v.ok)throw new Error(v.status===401?"কোডের মেয়াদ শেষ হয়ে গেছে।":"রেজিস্টার হয়নি, আবার চেষ্টা করুন।");
+  if(!v.ok)throw new Error(v.status===401?"The code has expired.":"Registration failed, try again.");
   return v.d.tok;
 }
 async function pkLogin(){
-  if(!pkOK())throw new Error("এই ব্রাউজারে Face ID / পাসকি চলে না।");
+  if(!pkOK())throw new Error("This browser does not support Face ID / passkeys.");
   const r=await api("/api/passkey",{action:"auth-options"});
-  if(!r.ok)throw new Error(r.status===429?"অনেকবার চেষ্টা হয়েছে, এক মিনিট পর।":"সার্ভারে সমস্যা।");
+  if(!r.ok)throw new Error(r.status===429?"Too many tries. Wait a minute.":"Server problem.");
   const o=r.d.options;
   const pk={...o,challenge:u8(o.challenge),allowCredentials:(o.allowCredentials||[]).map(c=>({...c,id:u8(c.id)}))};
-  let a;try{a=await navigator.credentials.get({publicKey:pk})}catch(e){throw new Error(e&&e.name==="NotAllowedError"?"এই ডিভাইস রেজিস্টার করা নেই, অথবা বাতিল হয়েছে।":pkErr(e))}
+  let a;try{a=await navigator.credentials.get({publicKey:pk})}catch(e){throw new Error(e&&e.name==="NotAllowedError"?"This device is not registered, or it was cancelled.":pkErr(e))}
   const resp={id:a.id,rawId:b64(a.rawId),type:a.type,authenticatorAttachment:a.authenticatorAttachment,clientExtensionResults:a.getClientExtensionResults(),
     response:{clientDataJSON:b64(a.response.clientDataJSON),authenticatorData:b64(a.response.authenticatorData),signature:b64(a.response.signature),userHandle:a.response.userHandle?b64(a.response.userHandle):undefined}};
   const v=await api("/api/passkey",{action:"auth-verify",chal:r.d.chal,response:resp});
-  if(!v.ok)throw new Error(v.status===403?"এই ডিভাইসের অনুমতি নেই।":"ঢোকা গেল না, আবার চেষ্টা করুন।");
+  if(!v.ok)throw new Error(v.status===403?"This device is not allowed.":"Could not sign in, try again.");
   return v.d.tok;
 }
 function loggedIn(t){tok=t;try{sessionStorage.setItem("admtok",t)}catch{}isAdmin=true;$("adminBtn").style.display="block";$("pwMsg").textContent="";render();openAdmin()}
-async function busy(btn,fn){const old=btn.textContent;btn.disabled=true;btn.textContent="অপেক্ষা করুন…";$("pwMsg").textContent="";try{await fn()}catch(e){$("pwMsg").textContent=e.message||"সমস্যা হয়েছে।"}finally{btn.disabled=false;btn.textContent=old}}
+async function busy(btn,fn){const old=btn.textContent;btn.disabled=true;btn.textContent="Please wait…";$("pwMsg").textContent="";try{await fn()}catch(e){$("pwMsg").textContent=e.message||"Something went wrong."}finally{btn.disabled=false;btn.textContent=old}}
 $("pkLogin").onclick=()=>busy($("pkLogin"),async()=>loggedIn(await pkLogin()));
-$("enBtn").onclick=()=>busy($("enBtn"),async()=>{const c=$("enIn").value.trim();if(!c)throw new Error("কোডটা বসান।");loggedIn(await pkRegister({enroll:c}));toast("এই ডিভাইস রেজিস্টার হয়েছে ✅")});
-$("lgSetup").onsubmit=e=>{e.preventDefault();const btn=$("lgSetup").querySelector("button");busy(btn,async()=>{const pw=$("pwIn").value;if(!pw)throw new Error("পাসওয়ার্ড দিন।");loggedIn(await pkRegister({pw}));$("pwIn").value="";toast("এই ডিভাইস রেজিস্টার হয়েছে ✅")})};
+$("enBtn").onclick=()=>busy($("enBtn"),async()=>{const c=$("enIn").value.trim();if(!c)throw new Error("Enter the code.");loggedIn(await pkRegister({enroll:c}));toast("This device is registered ✅")});
+$("lgSetup").onsubmit=e=>{e.preventDefault();const btn=$("lgSetup").querySelector("button");busy(btn,async()=>{const pw=$("pwIn").value;if(!pw)throw new Error("Enter the password.");loggedIn(await pkRegister({pw}));$("pwIn").value="";toast("This device is registered ✅")})};
 
 async function openAdmin(){$("admBox").classList.add("on");
   if(!tok||!(await refreshCodes())){tok="";isAdmin=false;try{sessionStorage.removeItem("admtok")}catch{}
@@ -375,46 +375,46 @@ $("logout").onclick=()=>{tok="";isAdmin=false;try{sessionStorage.removeItem("adm
 
 /* devices */
 let DEVS=[],ME="",enExp=0;
-const day=t=>t?bn(new Date(t).toLocaleDateString("en-GB")):"কখনো না";
+const day=t=>t?new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"never";
 async function refreshDevs(){const r=await api("/api/passkey",{action:"list",tok});if(!r.ok)return;DEVS=r.d.keys;ME=r.d.me;enExp=r.d.enrollExp||0;drawDevs()}
 function drawDevs(){
-  $("devList").innerHTML=DEVS.map(k=>`<div class="ci"><b style="font-size:17px">${esc(k.name)}${k.id===ME?' <span style="color:var(--mut);font-size:13px">(এই ডিভাইস)</span>':""}</b><span class="s">যোগ হয়েছে ${day(k.created)} · শেষ ব্যবহার ${day(k.used)}</span><button data-dren="${esc(k.id)}">নাম বদলান</button>${k.id===ME&&DEVS.length>1?"":`<button data-drdel="${esc(k.id)}">সরান</button>`}</div>`).join("")||'<p style="color:var(--mut)">কোনো ডিভাইস নেই।</p>';
+  $("devList").innerHTML=DEVS.map(k=>`<div class="ci"><b style="font-size:17px">${esc(k.name)}${k.id===ME?' <span style="color:var(--mut);font-size:13px">(this device)</span>':""}</b><span class="s">Added ${day(k.created)} · last used ${day(k.used)}</span><button data-dren="${esc(k.id)}">Rename</button>${k.id===ME&&DEVS.length>1?"":`<button data-drdel="${esc(k.id)}">Remove</button>`}</div>`).join("")||'<p style="color:var(--mut)">No devices.</p>';
   if(!enExp||enExp<Date.now())$("enShow").style.display="none";
 }
 $("devList").onclick=async e=>{
-  const rn=e.target.closest("[data-dren]");if(rn){const k=DEVS.find(x=>x.id===rn.dataset.dren);const n=prompt("ডিভাইসের নাম",k.name);if(!n)return;const r=await api("/api/passkey",{action:"rename",tok,id:k.id,name:n});if(r.ok){DEVS=r.d.keys;drawDevs()}return}
-  const del=e.target.closest("[data-drdel]");if(del){if(del.dataset.sure!=="1"){del.dataset.sure="1";del.textContent=DEVS.length===1?"নিশ্চিত? তাহলে আবার পাসওয়ার্ড লাগবে":"নিশ্চিত?";return}
-    const r=await api("/api/passkey",{action:"remove",tok,id:del.dataset.drdel});if(r.ok){DEVS=r.d.keys;if(!DEVS.some(k=>k.id===ME)){$("logout").click();toast("ডিভাইস সরানো হয়েছে, লগআউট")}else{drawDevs();toast("ডিভাইস সরানো হয়েছে")}}else toast("সরাতে পারিনি")}
+  const rn=e.target.closest("[data-dren]");if(rn){const k=DEVS.find(x=>x.id===rn.dataset.dren);const n=prompt("Device name",k.name);if(!n)return;const r=await api("/api/passkey",{action:"rename",tok,id:k.id,name:n});if(r.ok){DEVS=r.d.keys;drawDevs()}return}
+  const del=e.target.closest("[data-drdel]");if(del){if(del.dataset.sure!=="1"){del.dataset.sure="1";del.textContent=DEVS.length===1?"Sure? Then the password will be needed again":"Sure?";return}
+    const r=await api("/api/passkey",{action:"remove",tok,id:del.dataset.drdel});if(r.ok){DEVS=r.d.keys;if(!DEVS.some(k=>k.id===ME)){$("logout").click();toast("Device removed, logged out")}else{drawDevs();toast("Device removed")}}else toast("Could not remove it")}
 };
-$("enMake").onclick=async()=>{const r=await api("/api/passkey",{action:"enroll",tok});if(!r.ok){toast("কোড বানানো গেল না");return}enExp=r.d.exp;$("enCode").textContent=r.d.code;$("enShow").style.display="flex"};
+$("enMake").onclick=async()=>{const r=await api("/api/passkey",{action:"enroll",tok});if(!r.ok){toast("Could not make a code");return}enExp=r.d.exp;$("enCode").textContent=r.d.code;$("enShow").style.display="flex"};
 $("enCancel").onclick=async()=>{await api("/api/passkey",{action:"enroll-cancel",tok});enExp=0;$("enShow").style.display="none"};
 setInterval(()=>{if(enExp&&$("enShow").style.display!=="none"){const l=enExp-Date.now();if(l<=0){$("enShow").style.display="none";enExp=0}else $("enLeft").textContent=fmt(l)}},1000);
 let ADM=[];
 async function refreshCodes(){const r=await api("/api/admin",{tok,action:"list"});if(!r.ok)return false;ADM=r.d.codes;drawCodes();return true}
 function drawCodes(){
   const now=Date.now();
-  $("codeList").innerHTML=ADM.length?ADM.map(c=>{const dead=c.exp&&c.exp<now;return `<div class="ci"><b>${esc(c.code)}</b><span class="s">${esc(c.label||"নোট নেই")} · ${bn(c.items.length)}টা জিনিস · ${dead?'<span class="dead">মেয়াদ শেষ</span>':c.exp?"বাকি <span data-left='"+c.exp+"'>"+fmt(c.exp-now)+"</span>":"চিরকাল"}</span><button data-cp="${esc(c.code)}">কপি</button><button data-edit="${esc(c.id)}">এডিট</button><button data-del="${esc(c.id)}">মুছুন</button></div>`}).join(""):'<p style="color:var(--mut)">এখনো কোনো কোড নেই। উপরে একটা বানান।</p>';
+  $("codeList").innerHTML=ADM.length?ADM.map(c=>{const dead=c.exp&&c.exp<now;return `<div class="ci"><b>${esc(c.code)}</b><span class="s">${esc(c.label||"no note")} · ${c.items.length} items · ${dead?'<span class="dead">expired</span>':c.exp?"<span data-left='"+c.exp+"'>"+fmt(c.exp-now)+"</span> left":"forever"}</span><button data-cp="${esc(c.code)}">Copy</button><button data-edit="${esc(c.id)}">Edit</button><button data-del="${esc(c.id)}">Delete</button></div>`}).join(""):'<p style="color:var(--mut)">No codes yet. Make one above.</p>';
 }
-setInterval(()=>{document.querySelectorAll("[data-left]").forEach(e=>{const l=+e.dataset.left-Date.now();e.textContent=l>0?fmt(l):"শেষ"})},1000);
+setInterval(()=>{document.querySelectorAll("[data-left]").forEach(e=>{const l=+e.dataset.left-Date.now();e.textContent=l>0?fmt(l):"over"})},1000);
 $("codeList").onclick=async e=>{
-  const cp=e.target.closest("[data-cp]");if(cp){try{await navigator.clipboard.writeText(cp.dataset.cp);toast("কোড কপি হয়েছে")}catch{toast("কপি হয়নি, হাতে লিখে নিন")}return}
-  const ed=e.target.closest("[data-edit]");if(ed){const c=ADM.find(x=>x.id===ed.dataset.edit);editing=c;$("fTitle").textContent="কোড এডিট: "+c.code;$("cCode").value=c.code;$("cLabel").value=c.label||"";
+  const cp=e.target.closest("[data-cp]");if(cp){try{await navigator.clipboard.writeText(cp.dataset.cp);toast("Code copied")}catch{toast("Couldn't copy, write it down")}return}
+  const ed=e.target.closest("[data-edit]");if(ed){const c=ADM.find(x=>x.id===ed.dataset.edit);editing=c;$("fTitle").textContent="Edit code: "+c.code;$("cCode").value=c.code;$("cLabel").value=c.label||"";
     const left=c.exp?Math.max(1,Math.round((c.exp-Date.now())/60000)):0;$("cUnit").value=c.exp?"60":"0";$("cAmt").value=left||1;
     document.querySelectorAll("#pick input").forEach(x=>x.checked=c.items.includes(x.value));$("admBox").scrollTo({top:0,behavior:"smooth"});return}
-  const del=e.target.closest("[data-del]");if(del){if(del.dataset.sure!=="1"){del.dataset.sure="1";del.textContent="নিশ্চিত?";return}
-    const r=await api("/api/admin",{tok,action:"delete",id:del.dataset.del});if(r.ok){ADM=r.d.codes;drawCodes();toast("কোড মুছে গেছে")}else toast("মুছতে পারিনি")}
+  const del=e.target.closest("[data-del]");if(del){if(del.dataset.sure!=="1"){del.dataset.sure="1";del.textContent="Sure?";return}
+    const r=await api("/api/admin",{tok,action:"delete",id:del.dataset.del});if(r.ok){ADM=r.d.codes;drawCodes();toast("Code deleted")}else toast("Could not delete it")}
 };
 $("cForm").onsubmit=async e=>{
   e.preventDefault();
-  const code=$("cCode").value.trim();if(code.length<3){$("cMsg").textContent="কোড কমপক্ষে ৩ অক্ষরের দিন।";return}
+  const code=$("cCode").value.trim();if(code.length<3){$("cMsg").textContent="Use at least 3 characters.";return}
   const items=[...document.querySelectorAll("#pick input:checked")].map(c=>c.value);
-  if(!items.length){$("cMsg").textContent="অন্তত একটা জিনিস বাছাই করুন।";return}
+  if(!items.length){$("cMsg").textContent="Pick at least one item.";return}
   const unit=+$("cUnit").value,amt=Math.max(1,+$("cAmt").value||1);
   const ex=unit?Date.now()+amt*unit*1000:0;
-  $("cMsg").textContent="সেভ হচ্ছে…";
+  $("cMsg").textContent="Saving…";
   const r=await api("/api/admin",{tok,action:"save",code,label:$("cLabel").value.trim(),exp:ex,items,oldId:editing?.id});
-  if(r.ok){ADM=r.d.codes;drawCodes();toast(editing?"কোড আপডেট হয়েছে":"নতুন কোড তৈরি: "+code);resetForm()}
-  else $("cMsg").textContent=r.status===409?"এই কোড আগেই আছে।":r.status===401?"লগইন শেষ, আবার Face ID দিয়ে ঢুকুন।":"সেভ হয়নি, আবার চেষ্টা করুন।";
+  if(r.ok){ADM=r.d.codes;drawCodes();toast(editing?"Code updated":"New code created: "+code);resetForm()}
+  else $("cMsg").textContent=r.status===409?"This code already exists.":r.status===401?"Session ended. Sign in with Face ID again.":"Not saved, try again.";
 };
 
 /* boot */
