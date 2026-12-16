@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;800&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--red:#d7141a;--yel:#ffd21f;--blue:#14235e;--bg:light-dark(#f3f1ec,#0c1330);--card:light-dark(#fff,#16204a);--ink:light-dark(#121726,#eef1fa);--mut:light-dark(#5b6275,#a7b0cf);--line:light-dark(#dedad0,#26315f)}
+:root{color-scheme:light dark;--red:#ff6a3d;--yel:#ffc94d;--blue:#1c1240;--hero:#33227a;--deep:#120a2b;--bg:light-dark(#f4f1fa,#0e0a20);--card:light-dark(#fff,#1d1642);--ink:light-dark(#171230,#efecfa);--mut:light-dark(#625b7d,#aea6cf);--line:light-dark(#ddd6ee,#30285e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hind Siliguri",system-ui,sans-serif;overflow-x:clip}
@@ -26,8 +26,8 @@ button{cursor:pointer}
 .top{background:var(--blue);color:#fff}
 .top .wrap{display:flex;align-items:center;gap:12px;min-height:58px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:8px;font:800 24px/1 "Baloo Da 2",sans-serif}
-.logo b{background:var(--red);padding:4px 10px 2px;border-radius:4px}
-.live{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;background:#fff;color:var(--red);padding:3px 10px;border-radius:99px}
+.logo b{background:var(--red);color:var(--blue);padding:4px 10px 2px;border-radius:4px}
+.live{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;background:#fff;color:var(--blue);padding:3px 10px;border-radius:99px}
 .live i{width:9px;height:9px;border-radius:50%;background:var(--red);animation:blink 1.2s infinite}
 @keyframes blink{50%{opacity:.2}}
 .pass{margin-left:auto;font-size:14px;font-weight:600;color:var(--yel)}
@@ -43,20 +43,20 @@ button{cursor:pointer}
 </div></header>
 
 <style>
-.hero{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.hero{background:radial-gradient(circle at 85% 15%,#ffc94d33 0 70px,transparent 71px),var(--hero);color:#fff;position:relative;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;padding-top:40px;padding-bottom:84px;align-items:center}
 .brk{display:inline-block;background:var(--yel);color:var(--blue);font:800 18px/1 "Baloo Da 2";padding:8px 12px 5px;transform:skew(-8deg);margin-bottom:16px}
 .hero h1{font-size:clamp(34px,5.6vw,56px);font-weight:800}
 .hero p{font-size:18px;max-width:34em;margin:16px 0 0;opacity:.95}
-.tv{background:var(--blue);border:10px solid #0a1236;border-radius:18px;padding:22px;box-shadow:0 18px 0 -6px #0a1236;position:relative}
-.tv:after{content:"";position:absolute;left:50%;bottom:-34px;width:120px;height:14px;margin-left:-60px;background:#0a1236;border-radius:4px}
+.tv{background:var(--blue);border:10px solid var(--deep);border-radius:18px;padding:22px;box-shadow:0 18px 0 -6px var(--deep);position:relative}
+.tv:after{content:"";position:absolute;left:50%;bottom:-34px;width:120px;height:14px;margin-left:-60px;background:var(--deep);border-radius:4px}
 .tv h2{font-size:26px;color:var(--yel)}
-.tv p{font-size:15px;margin:8px 0 16px;color:#cfd6f3}
+.tv p{font-size:15px;margin:8px 0 16px;color:#d6cff3}
 .codeRow{display:flex;gap:8px;flex-wrap:wrap}
-.codeRow input{flex:1 1 160px;padding:12px 14px;border-radius:10px;border:2px solid #3a4a8f;background:#0a1236;color:#fff;letter-spacing:.06em}
+.codeRow input{flex:1 1 160px;padding:12px 14px;border-radius:10px;border:2px solid #4b3a96;background:var(--deep);color:#fff;letter-spacing:.06em}
 .btn{border:0;border-radius:10px;padding:12px 18px;font-weight:700;min-height:46px}
 .btn.y{background:var(--yel);color:var(--blue)}
-.btn.r{background:var(--red);color:#fff}
+.btn.r{background:var(--red);color:#1c1240}
 .btn.g{background:transparent;color:inherit;border:2px solid currentColor}
 .msg{min-height:26px;margin-top:10px;font-weight:600;color:var(--yel)}
 .ticker{position:absolute;left:0;right:0;bottom:0;background:var(--yel);color:var(--blue);display:flex;align-items:center;height:46px;font-weight:700;overflow:hidden}
@@ -95,15 +95,15 @@ button{cursor:pointer}
 .gap{align-self:center;font-size:13px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:2px 12px;margin:4px 0}
 .gap.big{color:var(--red);font-weight:700}
 .clip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;width:min(100%,540px);align-self:flex-start;border-bottom-left-radius:4px}
-.clip.me{align-self:flex-end;background:light-dark(#fff3c4,#3a3410);border-color:light-dark(#f0d870,#5a5020);border-bottom-left-radius:14px;border-bottom-right-radius:4px}
-.clip.her{background:light-dark(#e6ecff,#1d2a5e);border-color:light-dark(#c4d0f5,#2f3f80)}
+.clip.me{align-self:flex-end;background:light-dark(#fff1cf,#3a2c12);border-color:light-dark(#f2d58a,#5c4720);border-bottom-left-radius:14px;border-bottom-right-radius:4px}
+.clip.her{background:light-dark(#ece6ff,#2a1f5e);border-color:light-dark(#d2c6f5,#43357f)}
 .no{font:800 13px "Baloo Da 2";color:var(--red)}
 .who{font-size:12px;font-weight:700;color:var(--blue)}
 :root[data-theme=dark] .who{color:var(--yel)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .who{color:var(--yel)}}
 .wb{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font-size:12px;padding:2px 8px;min-height:28px}
-.wb.on{background:var(--red);color:#fff;border-color:var(--red)}
-.play{width:48px;height:48px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:18px;display:grid;place-items:center}
+.wb.on{background:var(--red);color:#1c1240;border-color:var(--red)}
+.play{width:48px;height:48px;border-radius:50%;border:0;background:var(--red);color:#1c1240;font-size:18px;display:grid;place-items:center}
 .clip.lock .play{background:var(--line);color:var(--mut)}
 .clip h3{font:700 16px/1.3 "Hind Siliguri";margin:0}
 .meta{font-size:13px;color:var(--mut);display:flex;gap:8px;align-items:center;margin-top:4px}
@@ -119,7 +119,7 @@ button{cursor:pointer}
 <style>
 .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
 .shot{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.shot .pic{aspect-ratio:4/5;background:repeating-linear-gradient(135deg,var(--blue) 0 14px,#1d2f78 14px 28px);display:grid;place-items:center;color:var(--yel);font:800 20px "Baloo Da 2";border:0;padding:0;width:100%}
+.shot .pic{aspect-ratio:4/5;background:repeating-linear-gradient(135deg,var(--blue) 0 14px,#2b1d63 14px 28px);display:grid;place-items:center;color:var(--yel);font:800 20px "Baloo Da 2";border:0;padding:0;width:100%}
 .shot .pic img{width:100%;height:100%;object-fit:cover;object-position:top}
 .shot div{padding:10px 12px}
 .shot h3{font:700 15px/1.35 "Hind Siliguri"}
@@ -131,7 +131,7 @@ button{cursor:pointer}
 </div></section>
 
 <style>
-.box{position:fixed;inset:0;background:rgba(5,9,30,.88);display:none;z-index:50;padding:16px;overflow:auto}
+.box{position:fixed;inset:0;background:rgba(10,6,28,.88);display:none;z-index:50;padding:16px;overflow:auto}
 .box.on{display:block}
 .box img{display:block;max-width:100%;margin:0 auto;border-radius:8px}
 .x{position:sticky;top:0;float:right;background:var(--yel);color:var(--blue);border:0;border-radius:50%;width:46px;height:46px;font-size:22px;font-weight:800}
