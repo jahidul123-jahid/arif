@@ -40,5 +40,12 @@ export async function POST(request) {
     return json({ ok: true, titles: s.titles });
   }
 
+  if (b.action === 'who') {
+    const id = String(b.id || ''), w = b.who === 'a' || b.who === 'o' ? b.who : '';
+    if (w) s.who[id] = w; else delete s.who[id];
+    await writeState(s);
+    return json({ ok: true, who: s.who });
+  }
+
   return json({ error: 'unknown' }, 400);
 }

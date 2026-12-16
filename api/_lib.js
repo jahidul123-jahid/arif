@@ -12,11 +12,11 @@ export const hashCode = (code) => crypto.createHash('sha256').update('arif|' + S
 export async function readState() {
   try {
     const r = await get(FILE, { access: 'private' });
-    if (!r || r.statusCode !== 200) return { codes: {}, titles: {} };
+    if (!r || r.statusCode !== 200) return { codes: {}, titles: {}, who: {} };
     const s = await new Response(r.stream).json();
-    return { codes: s.codes || {}, titles: s.titles || {} };
+    return { codes: s.codes || {}, titles: s.titles || {}, who: s.who || {} };
   } catch {
-    return { codes: {}, titles: {} };
+    return { codes: {}, titles: {}, who: {} };
   }
 }
 

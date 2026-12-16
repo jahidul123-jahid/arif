@@ -90,10 +90,20 @@ button{cursor:pointer}
 :root[data-theme=dark] .sec h2{color:var(--yel)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sec h2{color:var(--yel)}}
 .sec .sub{color:var(--mut);margin:6px 0 22px;max-width:46em}
-.night{margin:26px 0 12px;font:800 22px/1.2 "Baloo Da 2";display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.night{margin:30px 0 12px;font:800 22px/1.2 "Baloo Da 2";display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;border-bottom:2px solid var(--line);padding-bottom:8px}
 .night small{font:600 14px "Hind Siliguri";color:var(--mut)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.clip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center}
+.tl{display:flex;flex-direction:column;gap:6px;max-width:760px;margin:0 auto}
+.gap{align-self:center;font-size:13px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:2px 12px;margin:4px 0}
+.gap.big{color:var(--red);font-weight:700}
+.clip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;width:min(100%,540px);align-self:flex-start;border-bottom-left-radius:4px}
+.clip.me{align-self:flex-end;background:light-dark(#fff3c4,#3a3410);border-color:light-dark(#f0d870,#5a5020);border-bottom-left-radius:14px;border-bottom-right-radius:4px}
+.clip.her{background:light-dark(#e6ecff,#1d2a5e);border-color:light-dark(#c4d0f5,#2f3f80)}
+.no{font:800 13px "Baloo Da 2";color:var(--red)}
+.who{font-size:12px;font-weight:700;color:var(--blue)}
+:root[data-theme=dark] .who{color:var(--yel)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .who{color:var(--yel)}}
+.wb{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font-size:12px;padding:2px 8px;min-height:28px}
+.wb.on{background:var(--red);color:#fff;border-color:var(--red)}
 .play{width:48px;height:48px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:18px;display:grid;place-items:center}
 .clip.lock .play{background:var(--line);color:var(--mut)}
 .clip h3{font:700 16px/1.3 "Hind Siliguri";margin:0}
@@ -104,7 +114,7 @@ button{cursor:pointer}
 </style>
 <section class="sec" id="voices"><div class="wrap">
   <h2>ভয়েস বুলেটিন</h2>
-  <p class="sub">সময় ধরে সাজানো। তালা দেওয়া ক্লিপগুলো আপনার প্রেস পাসে নেই, অথবা এখনো কোড দেননি।</p>
+  <p class="sub">তারিখ, দিন আর সময় ধরে একটার পর একটা সাজানো, যেন পুরো কথোপকথনটা শোনা যায়। প্রতিটা ভয়েসের উপরে লেখা আছে আগেরটার কত পরে পাঠানো। ডানে হলুদ বাবল আরিফের, বামে নীল বাবল অন্যজনের। তালা দেওয়া ক্লিপগুলো আপনার প্রেস পাসে নেই।</p>
   <div id="voiceList"></div>
 </div></section>
 
@@ -201,7 +211,7 @@ const SHOTT={ss0:"শুরুর আগের নীরবতা","ss1":"\"আ�
 const bn=s=>String(s).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function timeOf(id){if(!/^\d{4}_/.test(id))return"";const H=+id.slice(5,7),m=id.slice(7,9);const part=H<5?"রাত":H<12?"সকাল":H<16?"দুপুর":H<19?"বিকাল":"রাত";return bn(`${part} ${H%12||12}:${m}`)}
+function timeOf(id){if(/^meow/.test(id))return clock(id);if(!/^\d{4}_/.test(id))return"";const H=+id.slice(5,7),m=id.slice(7,9);const part=H<5?"রাত":H<12?"সকাল":H<16?"দুপুর":H<19?"বিকাল":"রাত";return bn(`${part} ${H%12||12}:${m}`)}
 let si=0,mi=0,li=0;
 const DEF={};
 for(const [id,d] of ITEMS){DEF[id]=MEOW[id]||(d<4?SHORT[si++%SHORT.length]:d<12?MID[mi++%MID.length]:LONG[li++%LONG.length])}
@@ -212,14 +222,25 @@ const ALL=[...ITEMS.map(x=>x[0]),...SHOTS];
 const kind=id=>SHOTS.includes(id)?"i":"v";
 let unlocked={},exp=0,timer=null,db=null,isAdmin=false,cur=null;
 
-const GROUPS=[["০৮","১৮ সেপ্টেম্বর রাত","শুরুটা নিরীহ ছিল",x=>x.startsWith("0918")||/^0919_00[0-3]/.test(x)],["","১৯ সেপ্টেম্বর, রাত সাড়ে ১২টার পর","এখান থেকে পরিস্থিতি নিয়ন্ত্রণের বাইরে",x=>/^0919_(00[4-9]|01)/.test(x)],["","২০ সেপ্টেম্বর দুপুর","দিনের আলোতেও থামেনি",x=>x.startsWith("0920")],["","২১ সেপ্টেম্বর রাত ২টা","শেষ বুলেটিন",x=>x.startsWith("0921")],["","মিয়াও বিশেষ","বিশেষজ্ঞরা এখনো বিভ্রান্ত",x=>x.startsWith("meow")]];
-
+const MEOWT={meow1:"0919_000152",meow2:"0919_000327",meow3:"0919_000444"};
+const key=id=>MEOWT[id]||id;
+const secs=id=>{const k=key(id);return (+k.slice(2,4))*86400+(+k.slice(5,7))*3600+(+k.slice(7,9))*60+(+k.slice(9,11))};
+const SEQ=ITEMS.slice().sort((x,y)=>secs(x[0])-secs(y[0]));
+const DAYS={"18":"শুক্রবার","19":"শনিবার","20":"রবিবার","21":"সোমবার"};
+const clock=id=>{const k=key(id),H=+k.slice(5,7),m=k.slice(7,9);const part=H<5?"রাত":H<12?"সকাল":H<16?"দুপুর":H<19?"বিকাল":"রাত";return bn(`${part} ${H%12||12}:${m}`)};
+function gapTxt(g){if(g<60)return["সাথে সাথে",0];if(g<3600){const m=Math.round(g/60);return[bn(m)+" মিনিট পর",0]}const h=Math.floor(g/3600),m=Math.round(g%3600/60);return[bn(h)+" ঘণ্টা"+(m?" "+bn(m)+" মিনিট":"")+" পর",1]}
+let who={};
 function renderVoices(){
-  $("voiceList").innerHTML=GROUPS.map(([,name,sub,f])=>{
-    const ids=ITEMS.filter(x=>f(x[0]));
-    return `<div class="night">${name}<small>${bn(ids.length)}টা ক্লিপ · ${sub}</small></div><div class="grid">${ids.map(([id,d])=>{
-      const L=!unlocked[id];
-      return `<div class="clip${L?" lock":""}" data-id="${id}"><button class="play" data-play="${id}" aria-label="${L?"তালাবন্ধ":"চালান"}">${L?"🔒":"▶"}</button><div><h3>${esc(T(id))}</h3><div class="meta"><span>${timeOf(id)||"সময় অজানা"}</span><span>${bn(d.toFixed(0))} সেকেন্ড</span>${isAdmin?`<button class="ed" data-ed="${id}">নাম বদলান</button>`:""}</div><div class="bar"><i id="b-${id}"></i></div></div></div>`}).join("")}</div>`}).join("");
+  let html="",day="",prev=null;
+  SEQ.forEach(([id,d],n)=>{
+    const dd=key(id).slice(2,4);
+    if(dd!==day){if(day)html+="</div>";day=dd;const cnt=SEQ.filter(x=>key(x[0]).slice(2,4)===dd).length;html+=`<div class="night">${DAYS[dd]}, ${bn(+dd)} সেপ্টেম্বর ২০২৬<small>${bn(cnt)}টা ভয়েস</small></div><div class="tl">`;prev=prev}
+    if(prev){const [t,big]=gapTxt(secs(id)-secs(prev));html+=`<div class="gap${big?" big":""}">${t}</div>`}
+    prev=id;
+    const L=!unlocked[id],w=who[id];
+    html+=`<div class="clip${L?" lock":""}${w==="a"?" me":w==="o"?" her":""}" data-id="${id}"><button class="play" data-play="${id}" aria-label="${L?"তালাবন্ধ":"চালান"}">${L?"🔒":"▶"}</button><div><div class="meta" style="margin:0 0 2px"><span class="no">#${bn(n+1)}</span>${w?`<span class="who">${w==="a"?"আরিফ":"অন্যজন"}</span>`:""}<span>${clock(id)}</span><span>${bn(d.toFixed(0))} সেকেন্ড</span></div><h3>${esc(T(id))}</h3>${isAdmin?`<div class="meta"><button class="wb${w==="a"?" on":""}" data-who="${id}|a">আরিফ</button><button class="wb${w==="o"?" on":""}" data-who="${id}|o">অন্যজন</button><button class="ed" data-ed="${id}">নাম বদলান</button></div>`:""}<div class="bar"><i id="b-${id}"></i></div></div></div>`;
+  });
+  $("voiceList").innerHTML=html+"</div>";
 }
 function renderShots(){
   $("shotList").innerHTML=SHOTS.map(id=>{const u=unlocked[id];return `<div class="shot"><button class="pic" data-shot="${id}" aria-label="${u?"বড় করে দেখুন":"তালাবন্ধ"}">${u?`<img src="${esc(u)}" alt="${esc(T(id))}" loading="lazy">`:"🔒 গোপন"}</button><div><h3>${esc(T(id))}</h3>${isAdmin?`<button class="ed" data-ed="${id}">নাম বদলান</button>`:""}</div></div>`}).join("");
@@ -242,6 +263,8 @@ document.addEventListener("click",async e=>{
   if(s){const u=unlocked[s.dataset.shot];if(!u){toast("এটা দেখতে প্রেস পাস লাগবে 🎫");return}$("lbImg").src=u;$("lb").classList.add("on");return}
   const ed=e.target.closest("[data-ed]");
   if(ed&&isAdmin){editTitle(ed.dataset.ed,ed);return}
+  const wb=e.target.closest("[data-who]");
+  if(wb&&isAdmin){const [id,v]=wb.dataset.who.split("|");const nv=who[id]===v?"":v;const r=await api("/api/admin",{pw,action:"who",id,who:nv});if(r.ok){who=r.d.who;renderVoices()}else toast("সেভ হয়নি");return}
 });
 $("lbX").onclick=()=>$("lb").classList.remove("on");
 $("lb").onclick=e=>{if(e.target.id==="lb")$("lb").classList.remove("on")};
@@ -268,7 +291,7 @@ $("codeForm").onsubmit=async e=>{
 };
 
 /* titles */
-async function loadTitles(){try{const {ok,d}=await api("/api/titles");if(ok){titles=d.titles||{};render()}}catch{}}
+async function loadTitles(){try{const {ok,d}=await api("/api/titles");if(ok){titles=d.titles||{};who=d.who||{};render()}}catch{}}
 async function editTitle(id,btn){
   const box=btn.closest("div");const inp=document.createElement("input");inp.value=T(id);inp.style.cssText="width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);margin-top:6px;font-size:16px";
   const ok=document.createElement("button");ok.className="btn y";ok.textContent="সেভ";ok.style.marginTop="6px";
