@@ -1,11 +1,10 @@
-import { json, hashCode, readState, writeState, isAdmin } from './_lib.js';
+import { json, hashCode, readState, writeState, isAdminTok } from './_lib.js';
 
 export async function POST(request) {
   let b = {};
   try { b = await request.json(); } catch {}
-  if (!isAdmin(b.pw)) return json({ error: 'auth' }, 401);
-
   const s = await readState();
+  if (!isAdminTok(b.tok, s)) return json({ error: 'auth' }, 401);
   const list = () => Object.entries(s.codes).map(([id, c]) => ({ id, ...c })).sort((a, b) => (b.created || 0) - (a.created || 0));
 
   if (b.action === 'list') return json({ codes: list(), titles: s.titles });
